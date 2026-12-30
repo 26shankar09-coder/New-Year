@@ -1,14 +1,12 @@
 import { SqliteRepository } from "./sqlite";
-import { SupabaseRepository } from "./supabase";
+import { resolveSupabaseConfig, SupabaseRepository } from "./supabase";
 import type { CapsuleRepository } from "./types";
 
 let repoInstance: CapsuleRepository | null = null;
 
 export function isSupabaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
+  const { url, serviceRoleKey } = resolveSupabaseConfig();
+  return Boolean(url && serviceRoleKey);
 }
 
 export function getRepository(): CapsuleRepository {
@@ -19,7 +17,7 @@ export function getRepository(): CapsuleRepository {
   } else {
     if (process.env.VERCEL === "1" || process.env.VERCEL_ENV === "production") {
       throw new Error(
-        "Supabase environment variables (NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) are required in production."
+        "Supabase environment variables (SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL, and SUPABASE_SERVICE_ROLE_KEY) are required in production."
       );
     }
     repoInstance = new SqliteRepository();

@@ -18,7 +18,7 @@ This application is architected for **Vercel** (Next.js App Router + API routes)
 1. Push this repository to GitHub/GitLab/Bitbucket (or deploy directly with Vercel CLI: `npx vercel`).
 2. Import the project in [vercel.com](https://vercel.com).
 3. Add the following **Environment Variables** in Vercel Project Settings:
-   - `NEXT_PUBLIC_SUPABASE_URL` = your Supabase Project URL
+   - `SUPABASE_URL` = your Supabase Project URL (e.g. `https://<ref>.supabase.co`)
    - `SUPABASE_SERVICE_ROLE_KEY` = your Supabase `service_role` key
    - `NEXT_PUBLIC_APP_URL` = your production URL (e.g. `https://midnight2027.com`)
    - `TOKEN_PEPPER` = a strong random 32+ character string (e.g. generated via `openssl rand -hex 32`)

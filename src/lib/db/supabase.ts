@@ -11,15 +11,33 @@ import { DuplicateMessageError, SlugCollisionError } from "./types";
 
 let cachedClient: SupabaseClient | null = null;
 
+function cleanEnvValue(value?: string): string {
+  if (!value) return "";
+  return value.trim().replace(/^["']|["']$/g, "").trim();
+}
+
+export function resolveSupabaseConfig(): {
+  url: string;
+  serviceRoleKey: string;
+} {
+  let url = cleanEnvValue(
+    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
+  );
+  if (url && !/^https?:\/\//i.test(url) && url.includes(".supabase.co")) {
+    url = `https://${url}`;
+  }
+  const serviceRoleKey = cleanEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return { url, serviceRoleKey };
+}
+
 function getSupabaseAdmin(): SupabaseClient {
   if (cachedClient) return cachedClient;
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const { url, serviceRoleKey } = resolveSupabaseConfig();
 
   if (!url || !serviceRoleKey) {
     throw new Error(
-      "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY."
+      "Missing SUPABASE_URL (or NEXT_PUBLIC_SUPABASE_URL) or SUPABASE_SERVICE_ROLE_KEY."
     );
   }
 
