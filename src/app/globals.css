@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-midnight: #101426;
+    --bg-purple: #292044;
+    --accent-lavender: #d9c8ff;
+    --accent-gold: #e9c98b;
+    --text-warm: #fff9f0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #101426;
+    color: #fff9f0;
+  }
+
+  body {
+    background: radial-gradient(
+        ellipse 80% 55% at 50% -10%,
+        rgba(41, 32, 68, 0.9) 0%,
+        rgba(16, 20, 38, 0.98) 65%,
+        #101426 100%
+      ),
+      #101426;
+    color: #fff9f0;
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(41, 32, 68, 0.45) 0%,
+    rgba(16, 20, 38, 0.72) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(233, 201, 139, 0.2);
+  box-shadow: 0 20px 60px rgba(5, 7, 18, 0.55),
+    inset 0 1px 0 rgba(255, 249, 240, 0.08);
+}
+
+.gold-shimmer-border {
+  border: 1px solid rgba(233, 201, 139, 0.32);
+  box-shadow: 0 0 32px rgba(233, 201, 139, 0.08);
+}
+
+.letter-paper {
+  background: linear-gradient(180deg, #fffaf2 0%, #f9f1e4 100%);
+  color: #1f1a2e;
+  box-shadow: 0 24px 60px rgba(5, 7, 18, 0.45),
+    inset 0 0 0 1px rgba(233, 201, 139, 0.45);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
